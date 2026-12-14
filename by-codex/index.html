@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>홍은모 · Morris Hong</title>
-<meta name="description" content="QueryPie에서 접근 제어를 만드는 백엔드 엔지니어 홍은모입니다. 권한 검사와 감사 로그를 설계한 경험, 직접 만든 앱과 기술 글을 소개합니다.">
+<meta name="description" content="QueryPie 백엔드 엔지니어 홍은모입니다. 2021년 클라우드 DB 동기화부터 민감정보 탐지, Kubernetes 접근 제어와 AI 에이전트 연동까지 직접 개발한 기능을 소개합니다.">
 <meta name="theme-color" content="#fafbfe">
 <meta property="og:title" content="홍은모 · Morris Hong | Backend Engineer">
 <meta property="og:type" content="profile">
@@ -35,11 +35,24 @@ h1{font:650 clamp(88px,10.8vw,146px)/.875 var(--display);letter-spacing:-.082em;
 @media(max-width:365px){.brand{font-size:15px}.brand svg{width:25px}nav{font-size:13px;gap:11px}.links{gap:8px 13px}.links .primary{padding:12px;gap:6px}.head a{font-size:13px}.demo{padding:13px}.switch label{font-size:13px}}
 @media print{@page{size:A4;margin:14mm}body{background:white}.bar,main>section:not(.cv),footer,.skip,.cv .index,.cv .head a{display:none}.cv{padding:0;background:white;color:#111}.cv .wrap{width:100%}.cv .head{margin-bottom:16px}.cv .head h2{font-size:24pt}.cv .head:after{content:'govlmo91@gmail.com  ·  github.com/gracelove91';font:10pt var(--display)}.cvrow{padding:16px 0;grid-template-columns:100px 1fr;border-color:#ccc}.cv .cvrow *{color:#111;font-size:10pt}.cv dl{gap:12px}.cv .cvrow h4{font-size:15pt}.cv .cvrow dt{font-size:11pt}}
 .cv-actions{display:flex;flex-wrap:wrap;gap:10px 24px}.cv-actions [hidden]{display:none}.cv-actions .pdf{color:#b6ccff}.cv-actions .pdf:hover{text-decoration:underline;text-underline-offset:5px}
+.years{display:flex;align-items:center;gap:clamp(10px,1.5vw,22px);flex-wrap:wrap;font:500 14px var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.years a{padding:10px 1px;font:inherit;border-bottom:2px solid transparent}.years a:hover{border-color:currentColor}
+.timeline{--rail:clamp(86px,10vw,130px);margin-bottom:clamp(30px,4vw,56px)}
+.period{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);scroll-margin-top:12px}
+.period h3,.now h3{font:600 clamp(26px,2.6vw,35px)/1.1 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--blue)}
+.period h3{position:relative;padding:26px 0 0}.period h3:after{content:'';position:absolute;top:calc(26px + .55em);right:-5px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px var(--paper);z-index:1}
+.period>div{border-left:1px solid #b9c9f1;padding-left:clamp(24px,4vw,54px)}.period:first-child>div{border-image:linear-gradient(transparent 42px,#b9c9f1 42px) 1}.period:last-child>div{border-image:linear-gradient(#b9c9f1,transparent) 1}
+.period article{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,3.2vw,48px);padding:26px 0;border-top:1px solid var(--line)}
+.period h4{font-size:clamp(19px,1.75vw,23px);letter-spacing:-.045em;line-height:1.4;margin:0;text-wrap:balance}.period .text{font-size:16px;line-height:1.75}
+.period:target h3,.now:target h3{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+.now{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px;margin-bottom:26px}.now p{font-size:18px;font-weight:650}
+@media(max-width:960px){.period article{grid-template-columns:1fr;gap:8px}.period h3{padding-top:24px}.period h3:after{top:calc(24px + .55em)}}
+@media(max-width:600px){#work .head{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:10px}.years{width:100%;justify-content:space-between;gap:4px;font-size:13px}.timeline{--rail:62px}.period>div{padding-left:18px}.period h3{font-size:19px;padding-top:23px}.period h3:after{top:30px;right:-4px;width:7px;height:7px}.period article{padding:20px 0}.period .text{font-size:15px}.period:first-child>div{border-image:linear-gradient(transparent 34px,#b9c9f1 34px) 1}.now{gap:8px 13px}.now p{font-size:16px}}
 .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(32px,5vw,76px);align-items:start}
 .work-grid article{border-top:1px solid var(--line);padding-top:25px;min-width:0}
 .work-grid .index{display:flex;gap:12px;align-items:center;letter-spacing:.055em;margin-bottom:16px}
 .work-grid .index svg{width:34px;height:34px;padding:6px;flex:none;background:var(--tint);border-radius:9px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.work-grid h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.05em;line-height:1.36;margin-bottom:12px}
+.work-grid h4{font-size:clamp(22px,2vw,28px);letter-spacing:-.05em;line-height:1.36;margin:0 0 12px;text-wrap:balance}
 .work-grid .text{font-size:16px;line-height:1.76;text-wrap:pretty}
 .work-grid details{margin-top:10px}
 .work-grid summary{display:flex;align-items:center;gap:9px;width:fit-content;min-height:44px;cursor:pointer;list-style:none;color:var(--blue);font-size:14px;font-weight:650}
@@ -115,41 +128,61 @@ h1{font:650 clamp(88px,10.8vw,146px)/.875 var(--display);letter-spacing:-.082em;
 </figure>
 </section>
 <section class="wrap block" id="work" aria-labelledby="work-title">
-<div class="head"><h2 id="work-title">주요 작업</h2><span class="label">QueryPie / 2026</span></div>
+<div class="head"><h2 id="work-title">주요 작업</h2>
+<div class="years" role="navigation" aria-label="연도별 작업 바로가기"><a href="#work-2021">2021</a><a href="#work-2022">2022</a><a href="#work-2023">2023</a><a href="#work-2024">2024</a><a href="#work-2025">2025</a><a href="#work-2026">2026</a></div></div>
+<div class="timeline">
+<section class="period" id="work-2021"><h3>2021</h3><div>
+<article><h4>클라우드에 있는 DB를 QueryPie에 동기화</h4><p class="text">Azure의 PostgreSQL과 MariaDB 인스턴스를 불러와 QueryPie에 등록하는 기능을 만들었습니다. AWS에서는 사내 HTTP 프록시를 거쳐야 하는 환경에서도 DB 목록을 동기화할 수 있게 했습니다.</p></article>
+</div></section>
+<section class="period" id="work-2022"><h3>2022</h3><div>
+<article><h4>여러 DB의 프록시 포트를 한 번에 설정</h4><p class="text">DB 연결이 늘 때마다 운영자가 포트를 하나씩 설정하는 일을 줄이고자 프록시 등록·조회 API를 만들었습니다. 전체 연결에 포트를 일괄 할당하거나 원하는 연결 그룹만 골라 적용할 수 있습니다.</p></article>
+</div></section>
+<section class="period" id="work-2023"><h3>2023</h3><div>
+<article><h4>Slack 메시지에서 바로 승인하고 반려하기</h4><p class="text">결재 요청을 Slack DM으로 보내고 메시지 안에서 사유를 적어 처리할 수 있게 했습니다. 대리 결재자가 지정된 경우와 긴급 요청을 아직 승인하지 않은 사람에게 다시 알려야 하는 경우도 반영했습니다.</p></article>
+</div></section>
+<section class="period" id="work-2024"><h3>2024</h3><div>
+<article><h4>6종의 DB에서 민감정보를 찾는 스캔 개선</h4><p class="text">MySQL, MariaDB, PostgreSQL, Oracle, SQL Server, Azure SQL의 조회 문법에 맞춰 검사할 데이터를 일정량씩 나눠 읽도록 바꿨습니다. 검사한 DB와 컬럼 중 민감정보가 발견된 DB 수와 컬럼 수를 집계하는 대시보드 API도 개발했습니다.</p></article>
+</div></section>
+<section class="period" id="work-2025"><h3>2025</h3><div>
+<article><h4>Kubernetes에서 역할 전환 없이 작업하기</h4><p class="text">역할을 여러 개 받은 사용자가 접속할 때마다 하나를 고를 필요가 없도록 ‘모든 역할’ 옵션을 구현했습니다. 클러스터 조회와 세션 처리에 여러 역할을 반영하고 요청별 감사 로그에도 적용한 역할을 남겼습니다.</p></article>
+<article><h4>필요한 스키마만 골라 DB 접근 신청</h4><p class="text">같은 DB 안에서도 팀마다 필요한 데이터가 다릅니다. 신청자가 스키마를 지정하면 결재자가 그 범위를 확인하고 승인할 수 있도록 신청부터 재신청, 권한 부여까지 구현했습니다. 알림과 보고서에도 새 요청 유형을 추가했습니다.</p></article>
+</div></section>
+</div>
+<div class="now" id="work-2026"><h3>2026</h3><p>접근 제어 자동화와 운영 안정성</p></div>
 <div class="work-grid">
 <article id="external-api">
 <div class="index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>EXTERNAL API V3</div>
-<h3>계정 생성부터 DB 권한 회수까지 자동화</h3>
+<h4>계정 생성부터 DB 권한 회수까지 자동화</h4>
 <p class="text">운영팀이 사내 시스템에서 직접 사용자를 만들고 그룹과 DB 접근 권한을 관리할 수 있도록 API를 개발했습니다. 실제 운영에 쓸 수 있는 권한 교체·회수 스크립트도 함께 작성했습니다.</p>
 <details><summary>권한 교체 예시</summary><p>한 팀의 DB 권한을 읽기 전용으로 바꿔도 기존 접근 범위와 만료일은 그대로 남아야 합니다. 스크립트는 변경할 내용을 먼저 보여 주고, 적용 후에는 새 권한을 다시 조회해 의도한 대로 바뀌었는지 확인합니다.</p></details>
 </article>
 <article id="mcp-audit">
 <div class="index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M3 10H1m22 0h-2M8 12v2m8-2v2M7 6h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4Z"/></svg>AI AGENTS / MCP</div>
-<h3>AI 에이전트도 요청자의 권한 안에서만 조회</h3>
+<h4>AI 에이전트도 요청자의 권한 안에서만 조회</h4>
 <p class="text">AI 에이전트가 DB 쿼리, 서버 접속, Kubernetes 요청 기록을 찾는 MCP 도구를 개발했습니다. DB 쿼리 기록은 누가 요청했는지에 따라 조회할 수 있는 범위를 제한했습니다.</p>
 <details><summary>조회 기준을 통일한 방법</summary><p>기존 gRPC 서비스와 MCP 도구가 권한을 따로 판단하면 같은 사용자에게도 다른 결과를 줄 수 있습니다. 목록과 상세 조회 로직을 공통 서비스로 옮기고, 볼 수 있는 기록이 없는 경우와 상세 조회가 거부되는 경우를 테스트했습니다.</p></details>
 </article>
 <article id="policy-lookup">
 <div class="index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6M4 13h2m12 0h2M12 5v2"/><circle cx="12" cy="15" r="2"/></svg>QUERY PERFORMANCE</div>
-<h3>쿼리 한 건에 필요한 정책만 검사</h3>
+<h4>쿼리 한 건에 필요한 정책만 검사</h4>
 <p class="text">쿼리를 실행할 때마다 다른 DB의 정책과 역할까지 훑고 있었습니다. 정책은 연결별로, 역할 할당은 클러스터별로 묶어 지금 접속한 DB에 필요한 항목만 읽도록 바꿨습니다.</p>
 <details><summary>조회 비용이 달라진 이유</summary><p>기존에는 캐시에 정책이 있어도 전체 정책 수만큼 순회했습니다. 이제는 해당 연결에 속한 정책 수만큼만 순회합니다. 한 요청 안에서는 권한을 한 번 조회해 실행 여부를 판단하고 감사 로그를 남길 때도 같은 결과를 씁니다.</p></details>
 </article>
 <article id="vault">
 <div class="index"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><circle cx="7" cy="7" r="1"/><path d="m12 12 9 9m-5-5 3-3m0 6 3-3"/></svg>HASHICORP VAULT</div>
-<h3>클러스터 접속 키를 필요할 때 발급</h3>
+<h4>클러스터 접속 키를 필요할 때 발급</h4>
 <p class="text">Google Kubernetes Engine에 접속할 때 서비스 계정 키를 Vault에서 발급받도록 연동했습니다. 키를 제품 DB에 보관할 필요가 없고, 유효기간이 끝나면 Vault가 폐기합니다.</p>
 <details><summary>새 키가 바로 동작하지 않을 때</summary><p>키를 발급한 직후에는 Google Cloud에 변경 사항이 아직 반영되지 않아 인증이 실패할 수 있습니다. 이때는 기존 캐시를 비우고 잠시 기다렸다가 정해진 횟수 안에서 다시 시도하도록 했습니다.</p></details>
 </article>
 <article id="workflow-expiry">
 <div class="index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h9M3 12h5m-5 7h6"/><circle cx="16.5" cy="14.5" r="6"/><path d="M16.5 11v4l2 1"/></svg>WORKFLOW / BATCH</div>
-<h3>오류 한 건에 멈추지 않는 만료 처리</h3>
+<h4>오류 한 건에 멈추지 않는 만료 처리</h4>
 <p class="text">접근 요청을 일괄 만료할 때 한 건에서 오류가 나도 나머지는 처리하도록 트랜잭션을 요청별로 분리했습니다. 실패한 건은 마지막에 모아 배치 실행 기록에 남깁니다.</p>
 <details><summary>부분 실패를 기록하는 방식</summary><p>예를 들어 세 건 중 두 번째가 실패해도 첫 번째 처리는 유지하고 세 번째까지 실행합니다. 이후 스케줄러에는 작업 실패를 보고해 운영자가 오류를 확인할 수 있도록 했습니다.</p></details>
 </article>
 <article id="audit-cursor">
 <div class="index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/></svg>AUDIT LOG / EXPORT</div>
-<h3>같은 시각에 쌓인 로그도 빠짐없이 내보내기</h3>
+<h4>같은 시각에 쌓인 로그도 빠짐없이 내보내기</h4>
 <p class="text">페이지 끝과 다음 페이지 첫 로그의 시각이 같으면 시각만으로는 어디까지 읽었는지 구분할 수 없습니다. 마지막 행의 시각과 고유 ID를 함께 저장해 다음 행부터 이어 읽도록 바꿨습니다.</p>
 <details><summary>예시 로그로 두 방식 비교하기</summary>
 <fieldset class="demo"><legend>다음 페이지를 읽는 기준</legend>
@@ -193,11 +226,12 @@ h1{font:650 clamp(88px,10.8vw,146px)/.875 var(--display);letter-spacing:-.082em;
 <div class="head"><div><p class="index">RÉSUMÉ</p><h2 id="cv-title">홍은모 · 이력서</h2></div><div class="cv-actions"><a id="pdf" class="inline pdf" href="Morris-Hong-Resume.pdf" download hidden>이력서 PDF 받기 <svg aria-hidden="true"><use href="#down"/></svg></a><a class="inline" href="#contact">연락처 보기 <svg aria-hidden="true"><use href="#down"/></svg></a></div></div>
 <div class="cvrow"><h3>경력</h3><div><div class="jobtitle"><h4>QueryPie</h4><span>Backend Engineer · 현재 재직 중</span></div><p>데이터베이스와 서버, Kubernetes의 접근 제어를 개발합니다. 관리자가 권한을 설정하고 사용자가 접근을 신청하는 과정부터 실제 사용 내역을 확인하는 단계까지 맡아 왔습니다.</p></div></div>
 <div class="cvrow"><h3>주요 기여</h3><dl>
-<div><dt><span>2026</span>쿼리 실행 전 권한 검사</dt><dd>모든 정책과 역할 할당을 훑던 방식을 바꿨습니다. 정책은 연결별로, 역할은 클러스터별로 묶어 요청에 해당하는 항목만 확인합니다.</dd></div>
-<div><dt><span>2026</span>외부 API와 운영 자동화</dt><dd>사용자와 그룹, DB 접근 권한을 관리하는 External API v3를 개발했습니다. 운영자가 직접 따라 할 수 있도록 연결 설정부터 권한 교체와 회수까지 OpenAPI 예제와 검증 스크립트를 작성했습니다.</dd></div>
-<div><dt><span>2026</span>AI 에이전트의 감사 로그 조회</dt><dd>에이전트가 DB 쿼리, 서버 접속, Kubernetes 요청 기록을 찾을 수 있는 MCP 도구를 구현했습니다. DB 감사 로그에는 요청자의 조회 권한을 적용하고 결과 시각을 시스템 시간대에 맞췄습니다.</dd></div>
-<div><dt><span>2026</span>접속 자격 증명 관리</dt><dd>점프 호스트에 접속할 때 Vault가 서명한 SSH 인증서를 쓰도록 지원했습니다. GKE 클러스터 접속에 필요한 서비스 계정 키도 Vault에서 동적으로 발급받게 했습니다.</dd></div>
-<div><dt><span>2022–24</span>접근 신청과 승인</dt><dd>기존 워크플로 API와 호환되도록 신청 처리 로직을 정리했습니다. 신청과 승인 사이에 서버나 계정이 바뀔 수 있어 두 단계 모두에서 대상을 확인하도록 했습니다.</dd></div>
+<div><dt><span>2026</span>접근 제어 API와 AI 에이전트</dt><dd>External API v3와 감사 로그 조회용 MCP 도구를 개발했습니다. 권한 검사에서 전체 캐시 순회를 없애고 Vault로 GKE 접속 키를 동적으로 발급하도록 했습니다.</dd></div>
+<div><dt><span>2025</span>Kubernetes 다중 역할과 DB 접근 신청</dt><dd>여러 역할을 한 세션에 적용하고 감사 로그에 기록했습니다. DB 접근 신청은 스키마 단위로 세분화해 승인과 권한 부여에 연결했습니다.</dd></div>
+<div><dt><span>2024</span>민감정보 탐지와 서버 접근 제어</dt><dd>6종의 DB에서 데이터를 나눠 읽도록 스캔 방식을 개선하고 탐지 결과를 집계하는 API를 만들었습니다. 서버 접근은 신청과 승인 두 시점에 대상 서버와 계정을 확인하도록 했습니다.</dd></div>
+<div><dt><span>2023</span>결재 알림과 자격 증명 관리</dt><dd>Slack DM에서 결재 요청을 처리하고 대리 결재자에게 알림을 보내도록 연동했습니다. DB 접속 정보 관리에 HashiCorp Vault를 도입하는 작업에도 참여했습니다.</dd></div>
+<div><dt><span>2022</span>프록시 관리 API</dt><dd>프록시 등록과 조회, 연결 그룹별 포트 일괄 할당을 외부 시스템에서 자동화할 수 있게 했습니다.</dd></div>
+<div><dt><span>2021</span>클라우드 DB 동기화</dt><dd>Azure PostgreSQL·MariaDB 동기화를 구현하고 AWS 동기화에 HTTP 프록시를 지원했습니다.</dd></div>
 </dl></div>
 <div class="cvrow"><h3>기술</h3><dl class="tools"><dt>Backend</dt><dd>Kotlin, Java, Spring Boot, JPA, QueryDSL, gRPC, OpenAPI</dd><dt>Data &amp; Infra</dt><dd>MySQL, PostgreSQL, MongoDB, Docker, Kubernetes, HashiCorp Vault</dd><dt>Desktop</dt><dd>Go, Wails, Compose Desktop, TypeScript</dd></dl></div>
 </div></section>
