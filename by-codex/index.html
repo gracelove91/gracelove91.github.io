@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홍은모 · Morris Hong</title>
+<meta name="description" content="QueryPie에서 접근 제어를 만드는 백엔드 엔지니어 홍은모입니다. 권한 검사와 감사 로그를 설계한 경험, 직접 만든 앱과 기술 글을 소개합니다.">
+<meta name="theme-color" content="#fafbfe">
+<meta property="og:title" content="홍은모 · Morris Hong | Backend Engineer">
+<meta property="og:type" content="profile">
+<meta property="og:description" content="권한을 확인하는 순간부터 기록을 남기는 일까지. QueryPie 백엔드 엔지니어 홍은모의 작업과 글.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%232b53f2' rx='10'/%3E%3Cpath d='m6 16 14-8 14 8-14 8zM6 22v5l14 8 14-8v-5l-14 8z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{
+  /* 이름과 서버 조형물을 마주 놓고, 아래에는 작업 기록을 한 줄씩 정렬한다. */
+  --paper:#fafbfe;--ink:#10182a;--blue:#254eef;--muted:#525f76;--line:#d7deeb;--tint:#eaf0ff;
+  --display:'Helvetica Neue',Arial,sans-serif;--body:'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  color-scheme:light;scroll-padding-top:24px
+}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,dl,dd,fieldset{margin:0}body{background:var(--paper);color:var(--ink);font:16px/1.7 var(--body);letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance;line-height:1.23}a{color:inherit;text-decoration:none}a:focus-visible,input:focus-visible+label{outline:3px solid var(--blue);outline-offset:5px}a:hover{color:var(--blue)}svg{display:block;max-width:100%}a svg{flex:none}.defs{position:absolute;width:0;height:0;overflow:hidden}.wrap{width:min(1180px,90%);margin-inline:auto}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-90px;padding:10px 16px;color:white;background:var(--ink);z-index:10}.skip:focus{top:12px}
+.bar,.brand,nav,.inline,.links,.head,.foot,.jobtitle{display:flex;align-items:center}.bar,.head,.foot,.jobtitle{justify-content:space-between;gap:16px}.bar{min-height:88px;border-bottom:1px solid var(--line)}.brand{font-size:19px;font-weight:750;gap:10px;letter-spacing:-.05em}.brand svg{width:35px;color:var(--blue)}nav{gap:clamp(18px,3vw,42px);font-size:15px;font-weight:600}nav a{padding:10px 0}.inline{display:inline-flex;gap:7px}.inline svg,.arrow{width:17px;height:17px}.pill{border:1px solid #b8c1d2;border-radius:50px;padding:7px 17px}.pill:hover{border-color:var(--blue)}
+.hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(46px,5.8vw,85px) 0 clamp(55px,6vw,84px)}.intro{z-index:1}.role{display:flex;align-items:center;gap:10px;font:550 clamp(13px,1.23vw,16px)/1.4 var(--display);letter-spacing:-.015em}.role:before{content:'';background:var(--blue);width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 4px #dce5ff;margin:0 3px}.role span{color:var(--muted);font-weight:450}
+h1{font:650 clamp(88px,10.8vw,146px)/.875 var(--display);letter-spacing:-.082em;margin:29px 0 32px -.054em}h1 i{display:inline-block;background:var(--blue);width:.144em;aspect-ratio:1;border-radius:50%;margin-left:.058em}.lead{font-size:clamp(16px,1.42vw,20px);line-height:1.68;letter-spacing:-.036em;color:#3e4a60;max-width:24em;text-wrap:pretty}.lead b{font-weight:700;color:var(--ink)}.links{flex-wrap:wrap;gap:12px 25px;margin-top:30px;font:550 15px/1.4 var(--display)}.links .inline{padding:9px 0}.links .primary{background:var(--blue);color:white;border-radius:9px;padding:14px 21px;font:650 15px/1.35 var(--body);gap:18px}.primary:hover{background:#1334bd}.links .inline:not(.primary) svg{width:14px;height:14px;color:var(--muted)}
+.machine{position:relative;isolation:isolate}.machine:before{content:'';position:absolute;inset:-5% -3%;background:radial-gradient(#a7b9df .86px,transparent 1.12px) center/17px 17px;mask-image:radial-gradient(ellipse,#000 18%,transparent 71%);z-index:-1}.machine>svg{width:100%;overflow:visible}.float{transform-box:fill-box;transform-origin:center}.trace{stroke-dasharray:10 320;stroke:#245bff;stroke-width:2.8;fill:none;stroke-linecap:round}
+.block{padding:clamp(42px,5.3vw,76px) 0 clamp(58px,7.3vw,98px);border-top:1px solid var(--line)}.head{align-items:baseline;flex-wrap:wrap;margin-bottom:clamp(28px,3.7vw,51px)}h2{font-size:clamp(30px,3.35vw,46px);letter-spacing:-.065em}.head a{font-size:15px;font-weight:600}.index,.label,.date{font:500 12px/1.45 var(--mono);letter-spacing:.035em;font-variant-numeric:tabular-nums;color:var(--muted)}.index{color:var(--blue);margin-bottom:12px;letter-spacing:.08em}.case{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(34px,6vw,90px);align-items:center}.case h3{font-size:clamp(27px,2.7vw,38px);letter-spacing:-.055em;line-height:1.34;margin:14px 0 19px}.text{font-size:17px;color:var(--muted);max-width:39em;line-height:1.8}.case .inline{margin-top:24px;font-weight:650;font-size:15px;color:var(--blue)}.case .inline:hover{text-decoration:underline;text-underline-offset:5px}
+.demo{min-width:0;border:1px solid #dce4f9;border-radius:20px;background:linear-gradient(125deg,#eff3ff,#e4ecff);padding:clamp(20px,3.4vw,46px)}.demo legend{float:left;width:100%;font-size:14px;font-weight:650;padding:0;margin-bottom:13px}.switch{clear:both;display:grid;grid-template-columns:1fr 1fr;border-radius:10px;padding:4px;background:#d8e2ff}.switch label{cursor:pointer;text-align:center;line-height:1.4;padding:10px 2px;color:#344362;font-size:14px;border-radius:7px;font-weight:600}.switch input:checked+label{background:white;color:#1a42dc;box-shadow:0 2px 5px #24477818}.log{background:#fff;border-radius:12px;padding:10px clamp(12px,1.8vw,25px);margin:16px 0;box-shadow:0 7px 24px #3558b00c}.log p{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:7px;padding:9px 0;font:500 13px/1.4 var(--mono);letter-spacing:0}.log p+p{border-top:1px solid #e5e9f4}.log .cross{border-top:1px dashed #8294bc}.log b{font:600 12px var(--body);color:#204ae2}.log span{color:var(--muted)}.demo .result{font-size:14px;color:#2b406a;line-height:1.6}.lost,.before{display:none}.demo:has(#clock:checked) :is(.found,.after){display:none}.demo:has(#clock:checked) :is(.lost,.before){display:inline;color:#993a2b}.demo:has(#clock:checked) .cross{color:#993a2b}.demo:has(#clock:checked) .cross span{text-decoration:line-through}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3.4vw,48px)}.project>svg{width:100%;border-radius:16px}.project h3{display:flex;align-items:center;justify-content:space-between;font:600 clamp(26px,2.5vw,36px)/1.25 var(--display);letter-spacing:-.05em;margin:23px 0 9px}.project h3 svg{width:23px;height:23px}.project .label{display:block;margin-top:18px}.project .text{font-size:16px}.posts a{display:grid;grid-template-columns:125px 1fr 100px 23px;gap:18px;align-items:center;padding:25px 0;border-top:1px solid var(--line)}.posts strong{font-size:clamp(18px,1.75vw,24px);font-weight:650;letter-spacing:-.04em}.posts .label{color:var(--blue)}.posts svg{width:21px;height:21px}.posts .date{text-align:right}.posts a:last-child{padding-bottom:0}
+.cv{background:#101a33;color:#f7f9ff;padding:clamp(55px,7vw,100px) 0}.cv .index,.cv a:hover{color:#96b5ff}.cv .head{align-items:center}.cv .head h2{font-size:clamp(35px,4vw,56px)}.cv a:focus-visible{outline-color:#b2c6ff}.cvrow{display:grid;grid-template-columns:25% 1fr;gap:16px;border-top:1px solid #33405d;padding:34px 0}.cvrow:last-child{padding-bottom:0}.cvrow h3{font-size:18px;color:#acbce0}.cvrow h4{font:600 26px/1.2 var(--display);letter-spacing:-.04em;margin:0}.cvrow p{color:#c0cce3;max-width:41em}.jobtitle{flex-wrap:wrap;gap:6px 14px;margin-bottom:18px}.jobtitle span{font:14px var(--display);color:#c3d1f1}.cv dl{display:grid;gap:22px}.cv dt{font-weight:650;font-size:17px;margin-bottom:4px}.cv dt span{font:12px var(--mono);color:#9fbbfb;margin-right:12px}.cv dd{color:#c0cce3;max-width:43em}.cv .tools{display:grid;grid-template-columns:120px 1fr;gap:9px 16px;letter-spacing:0;font:15px/1.65 var(--display)}.tools dt{font-size:15px;margin:0}.contact{padding:clamp(55px,8vw,110px) 0}.contact a{display:inline-flex;align-items:center;gap:.32em;font:600 clamp(23px,5.3vw,75px)/1.2 var(--display);letter-spacing:-.065em}.contact svg{width:.77em;height:.77em;color:var(--blue)}.foot{border-top:1px solid var(--line);padding:21px 0 29px;flex-wrap:wrap;font-size:14px;color:var(--muted)}.foot div{display:flex;gap:22px;align-items:center}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}a,a svg{transition:color .2s,background-color .2s,transform .2s}.inline:hover svg,.project:hover h3 svg,.posts a:hover svg,.contact a:hover svg{transform:translate(2px,-2px)}.float{animation:lift 4.6s ease-in-out infinite}.trace{animation:send 4.6s linear infinite}@keyframes lift{50%{transform:translateY(-9px)}}@keyframes send{to{stroke-dashoffset:-330}}}
+@media(max-width:960px){.wrap{width:92%}.bar{min-height:74px}.hero{grid-template-columns:48% 52%}h1{font-size:clamp(74px,11.8vw,112px)}.links{gap:10px 17px}.links .primary{padding:13px 16px;gap:10px}.lead{max-width:22em}.case{gap:30px}.text{font-size:16px}.demo{padding:20px}.posts a{grid-template-columns:90px 1fr 85px 20px;gap:12px}.cvrow{grid-template-columns:20% 1fr}}
+@media(max-width:740px){.wrap{width:calc(100% - 44px)}.bar{min-height:68px}.brand{font-size:17px;gap:7px}.brand svg{width:29px}nav{font-size:14px;gap:18px}.hero{grid-template-columns:1fr;padding:46px 0 30px}.hero h1{font-size:clamp(80px,16vw,111px);margin:22px 0 25px}.lead{max-width:27em;font-size:17px}.links{margin-top:22px;gap:12px 23px}.machine{width:min(100%,460px);margin:16px auto 0}.case,.projects,.cvrow{grid-template-columns:1fr}.case{gap:26px}.case h3 br{display:none}.demo{padding:clamp(18px,5vw,30px)}.projects{gap:39px}.project h3{margin-top:17px}.project .label{margin-top:12px}.posts a{grid-template-columns:1fr auto 22px;gap:8px 12px;padding:20px 0}.posts strong{grid-area:2/1/3/3}.posts svg{grid-area:2/3}.posts .date{grid-area:1/2}.cvrow{gap:20px;padding:27px 0}.cvrow h3{font-size:14px}.cv .tools{grid-template-columns:88px 1fr}.cv .head{align-items:flex-start;flex-direction:column}.foot{font-size:13px}.head{gap:12px}.head a{font-size:14px}.index,.date,.label{font-size:11px}}
+@media(max-width:490px){.wrap{width:calc(100% - 36px)}.pill{padding:6px 10px}nav{gap:14px}nav a:first-child{display:none}.bar .pill svg{display:none}.links{gap:10px 17px;font-size:14px}.links .primary{font-size:14px;padding:13px 15px}.head h2{font-size:29px}.foot div{gap:15px}.cv .tools{display:block}.tools dd+dt{margin-top:12px}.hero h1{font-size:clamp(78px,21vw,103px)}.lead{font-size:16px}.log p{font-size:12px}.contact a{font-size:7.1vw}}
+@media(max-width:365px){.brand{font-size:15px}.brand svg{width:25px}nav{font-size:13px;gap:11px}.links{gap:8px 13px}.links .primary{padding:12px;gap:6px}.head a{font-size:13px}.demo{padding:13px}.switch label{font-size:13px}}
+@media print{@page{size:A4;margin:14mm}body{background:white}.bar,main>section:not(.cv),footer,.skip,.cv .index,.cv .head a{display:none}.cv{padding:0;background:white;color:#111}.cv .wrap{width:100%}.cv .head{margin-bottom:16px}.cv .head h2{font-size:24pt}.cv .head:after{content:'govlmo91@gmail.com  ·  github.com/gracelove91';font:10pt var(--display)}.cvrow{padding:16px 0;grid-template-columns:100px 1fr;border-color:#ccc}.cv .cvrow *{color:#111;font-size:10pt}.cv dl{gap:12px}.cv .cvrow h4{font-size:15pt}.cv .cvrow dt{font-size:11pt}}
+.cv-actions{display:flex;flex-wrap:wrap;gap:10px 24px}.cv-actions [hidden]{display:none}.cv-actions .pdf{color:#b6ccff}.cv-actions .pdf:hover{text-decoration:underline;text-underline-offset:5px}
+.case .text+.text{margin-top:12px}.log p.cross{border-top:1px dashed #8294bc}.switch{position:relative}.switch input{margin:0}.contact a{max-width:100%}.contact a:not([href]):hover{color:inherit}
+@media(max-width:490px){nav a:first-child{display:block}nav{gap:12px}.bar{gap:9px}.head a,.foot a{min-height:36px;display:inline-flex;align-items:center}}
+@media(max-width:365px){nav{gap:9px}.bar .pill{padding:5px 8px}.hero h1{font-size:23vw}}
+@media print{.cv-actions{display:none}}
+</style>
+</head>
+<body id="top">
+<a href="#main" class="skip">본문으로 이동</a>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<header class="wrap bar">
+<a class="brand" href="#top" aria-label="홍은모, 첫 화면"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M1 10 18 1l17 9-17 9zM1 15l17 9 17-9v6l-17 9L1 21z"/><path d="m1 25 17 9 17-9" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>홍은모</a>
+<nav aria-label="주요 메뉴"><a href="#work">주요 작업</a><a href="#projects">프로젝트</a><a href="#writing">글</a><a class="inline pill" href="#resume">이력서 <svg aria-hidden="true"><use href="#down"/></svg></a></nav>
+</header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="name">
+<div class="intro">
+<p class="role" lang="en">Backend Engineer <span>@ QueryPie</span></p>
+<h1 id="name" lang="en">Morris<br>Hong<i aria-hidden="true"></i></h1>
+<p class="lead">백엔드 엔지니어 <b>홍은모</b>입니다.<br>QueryPie에서 누가 어떤 데이터에 접근할 수 있는지 판단하고, 그 기록을 남기는 시스템을 만듭니다.</p>
+<div class="links"><a class="inline primary" href="#resume">이력서 보기 <svg aria-hidden="true"><use href="#down"/></svg></a><a class="inline" href="https://github.com/gracelove91/">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a><a class="inline" href="https://gracelove91.tistory.com/">Blog <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+</div>
+<figure class="machine" aria-hidden="true">
+<svg viewBox="0 0 620 550" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+<linearGradient id="plate" x1="0" y1="0" x2=".86" y2="1"><stop stop-color="#fff"/><stop offset=".54" stop-color="#e5edff"/><stop offset="1" stop-color="#a6b9f5"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#adbeed"/><stop offset=".035" stop-color="#eef3ff"/><stop offset=".47" stop-color="#cad8ff"/><stop offset=".5" stop-color="#f1f6ff"/><stop offset=".54" stop-color="#a0b6f4"/><stop offset=".97" stop-color="#7d97db"/><stop offset="1" stop-color="#c6d6ff"/></linearGradient>
+<linearGradient id="blueface" x2=".75" y2="1"><stop stop-color="#9ccfff"/><stop offset=".26" stop-color="#578fff"/><stop offset=".65" stop-color="#2555ff"/><stop offset="1" stop-color="#1433db"/></linearGradient>
+<linearGradient id="blueedge"><stop stop-color="#2545e7"/><stop offset=".04" stop-color="#467eff"/><stop offset=".47" stop-color="#2344e9"/><stop offset=".5" stop-color="#537eff"/><stop offset=".54" stop-color="#112cb7"/><stop offset=".95" stop-color="#0a1f98"/><stop offset="1" stop-color="#436bff"/></linearGradient>
+<linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#7ba3ff" stop-opacity=".36"/></linearGradient>
+<radialGradient id="shade"><stop stop-color="#315aff" stop-opacity=".32"/><stop offset="1" stop-color="#396bfe" stop-opacity="0"/></radialGradient>
+<pattern id="slits" width="7" height="16" patternUnits="userSpaceOnUse"><rect width="3.1" height="15" rx="1.5" fill="#354c96"/></pattern>
+<pattern id="matrix" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#fff" opacity=".38"/></pattern>
+<path id="tile" d="M-174-10 -19-94Q0-104 19-94L174-10Q192 0 174 10L19 94Q0 104-19 94L-174 10Q-192 0-174-10Z"/>
+<path id="side" d="M-183 0v32q0 6 9 11L-19 127q19 10 38 0l155-84q9-5 9-11V0L0 75Z"/>
+<g id="vents"><g transform="matrix(1 .542 0 1 -163 26)"><rect width="36" height="6" y="3" rx="3" fill="#495e99"/><rect width="23" height="3" x="2" y="4.5" rx="1.5" fill="#8ce6ff"/><circle cx="118" cy="6" r="3.4" fill="#2857fa"/><circle cx="130" cy="6" r="3.4" fill="#5087ff"/><circle cx="142" cy="6" r="3.4" fill="#fff"/></g><rect width="118" height="16" fill="url(#slits)" transform="matrix(1 -.542 0 1 34 93)"/></g>
+<g id="server"><use href="#side" fill="url(#edge)" stroke="#809ce0" stroke-width=".85"/><use href="#tile" fill="url(#plate)" stroke="#fbfdff" stroke-width="2"/><use href="#tile" transform="scale(.91)" stroke="#9db1ed"/><use href="#vents"/></g>
+<g id="pin"><circle r="7" fill="#f9fbff" stroke="#7d9df4"/><circle r="3" fill="#305df4"/></g>
+<g id="plus" stroke="#8aa3d7" stroke-width="1.3"><path d="M-5 0H5M0-5V5"/></g>
+</defs>
+<ellipse cx="317" cy="408" rx="287" ry="129" fill="url(#shade)"/>
+<g stroke="#a1b8eb" stroke-width="1.2" stroke-linejoin="round"><path id="circuit" d="M15 336 88 296 139 324 307 233 478 326 536 294 602 330M30 220 109 263 191 218M401 183 471 220 561 171M75 415 172 362 229 393 115 455M510 460 427 415 477 387 547 425 600 396"/><path stroke-dasharray="4 5" d="M94 140 516 370M530 125 98 360M318 25V526M72 379 315 511 554 381"/></g>
+<use href="#circuit" class="trace"/><use href="#pin" x="30" y="220"/><use href="#pin" x="561" y="171"/><use href="#pin" x="75" y="415"/><use href="#pin" x="510" y="460"/><use href="#pin" x="536" y="294"/>
+<use href="#plus" x="121" y="83"/><use href="#plus" x="518" y="66"/><use href="#plus" x="562" y="365"/><use href="#plus" x="177" y="480"/>
+<g transform="translate(316 0)">
+<use href="#tile" y="371" stroke="#8cacf5" transform="translate(0 -32) scale(1.1)"/>
+<use href="#server" y="332"/>
+<use href="#tile" y="330" fill="#3a59be" opacity=".25"/>
+<use href="#server" y="275"/>
+<use href="#tile" y="273" fill="#3a59be" opacity=".22"/>
+<g transform="translate(0 216)"><use href="#side" fill="url(#blueedge)"/><use href="#tile" fill="url(#blueface)" stroke="#a4c7ff" stroke-width="1.6"/><use href="#vents"/><path d="M-165 32l65 35M31 104l78-42" stroke="#78d8ff" stroke-width="3" stroke-linecap="round"/></g>
+<g stroke="#7399ff" stroke-dasharray="3 5"><path d="M-176 105V218M176 105V218M0 190V310"/></g>
+<g class="float">
+<g transform="translate(0 161)"><use href="#tile" fill="url(#glass)" stroke="#93b6ff" stroke-width="1.4"/><use href="#tile" y="-7" fill="url(#glass)" stroke="#f4faff" stroke-width="2"/></g>
+<g transform="translate(0 109)"><use href="#side" fill="url(#blueedge)"/><use href="#tile" fill="url(#blueface)" stroke="#749cff" stroke-width="1.6"/><use href="#tile" fill="url(#matrix)"/><use href="#tile" transform="scale(.934)" stroke="#b7daff" stroke-opacity=".74" stroke-width="1.2"/>
+<path d="M-163 30l90 49m8 4 6 3M36 102l7-4m8-4 7-4m8-4 7-4" stroke="#a7e2ff" stroke-width="3.8" stroke-linecap="round"/>
+<g transform="matrix(1 .54 -1 .54 0 0)"><rect x="-35" y="-10" width="70" height="53" rx="11" fill="#0a28b2" opacity=".48" transform="translate(5 5)"/><path d="M-21-6v-16a21 21 0 0 1 42 0V-6" stroke="#1f45be" stroke-width="13" transform="translate(3 3)"/><path d="M-21-6v-16a21 21 0 0 1 42 0V-6" stroke="white" stroke-width="12"/><rect x="-35" y="-10" width="70" height="53" rx="11" fill="white"/><circle cy="12" r="8" fill="#2455f7"/><path d="M0 14V27" stroke="#2455f7" stroke-width="7" stroke-linecap="round"/></g>
+</g></g></g>
+</svg>
+</figure>
+</section>
+<section class="wrap block" id="work" aria-labelledby="work-title">
+<div class="head"><h2 id="work-title">주요 작업</h2><span class="label">QueryPie / 2026</span></div>
+<article class="case">
+<div><div class="index">AUDIT LOG</div><h3>같은 시각에 쌓인 로그를<br> 빠짐없이 읽으려면</h3>
+<p class="text">한 페이지의 마지막 로그와 다음 페이지의 첫 로그가 같은 시각에 찍혔습니다. 마지막 시각보다 늦은 기록만 불러오면 한 건이 사라집니다.</p>
+<p class="text">그래서 로그를 내보낼 때 마지막으로 읽은 시각과 ID를 함께 저장했습니다. 시각이 같아도 어느 행부터 이어 읽을지 알 수 있습니다.</p>
+<a href="#resume" class="inline">다른 작업도 보기 <svg aria-hidden="true"><use href="#down"/></svg></a></div>
+<fieldset class="demo"><legend>다음 페이지를 읽는 기준</legend>
+<div class="switch"><input class="visually-hidden" type="radio" id="clock" name="cursor"><label for="clock">시각만</label><input class="visually-hidden" type="radio" id="pair" name="cursor" checked><label for="pair">시각 + ID</label></div>
+<div class="log" aria-label="예시 로그"><p><span>10:14:07</span>#081<b>1페이지</b></p><p><span>10:14:08</span>#082<b>1페이지</b></p><p class="cross"><span>10:14:08</span>#083<b class="found">2페이지</b><b class="lost">누락</b></p><p><span>10:14:09</span>#084<b>2페이지</b></p></div>
+<p class="result" aria-live="polite"><span class="after">4건 모두 조회 · 같은 시각의 #083부터 이어 읽습니다.</span><span class="before">3건만 조회 · #082와 시각이 같은 #083이 빠집니다.</span></p>
+</fieldset>
+</article>
+</section>
+<section class="wrap block" id="projects" aria-labelledby="projects-title">
+<div class="head"><h2 id="projects-title">개인 프로젝트</h2><a href="https://github.com/gracelove91?tab=repositories" class="inline">GitHub 전체 보기 <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+<div class="projects">
+<a class="project" href="https://github.com/gracelove91/qrfiler">
+<svg viewBox="0 0 520 260" aria-hidden="true">
+<defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="#dbe9ff"/><stop offset="1" stop-color="#a9c4ff"/></linearGradient><linearGradient id="folder" x2=".2" y2="1"><stop stop-color="#7cadff"/><stop offset="1" stop-color="#2252f4"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h520v260H0z"/><g fill="none" stroke="#eff6ff" opacity=".68"><circle cx="260" cy="140" r="107"/><circle cx="260" cy="140" r="151"/><circle cx="260" cy="140" r="199"/></g>
+<g transform="rotate(-10 221 137)"><path fill="#234ef1" d="M118 83q0-12 12-12h57l19 17h92q12 0 12 12v91H118Z"/><rect x="135" y="79" width="151" height="94" rx="8" fill="#e6efff" transform="rotate(7 210 126)"/><rect x="129" y="87" width="165" height="102" rx="8" fill="white"/><path fill="url(#folder)" d="M110 118q-1-13 12-13h180q13 0 12 13l-7 74q-1 12-14 12H129q-12 0-13-12Z"/><path d="M192 154h40m-15-15 15 15-15 15" stroke="white" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="rotate(11 338 132)"><rect x="287" y="40" width="109" height="187" rx="22" fill="#6486df"/><rect x="284" y="36" width="109" height="187" rx="22" fill="#121c42"/><rect x="290" y="42" width="97" height="175" rx="17" fill="#fafdff"/><rect x="322" y="48" width="33" height="7" rx="4" fill="#101b46"/><g fill="none" stroke="#1636aa" stroke-width="5"><path d="M308 95h19v19h-19zm42 0h19v19h-19zm-42 42h19v19h-19z"/><path d="M335 92v15h8m-37 15h14m6 0h17v-8m-8 14v15h14v10m-13 7v-9m15-29h20m-14 7v13h12v17m-13 0v-8m9-20h6M314 105h7m35 0h7m-49 41h7"/></g><path d="M297 128h83" stroke="#5c91ff" stroke-width="2"/><rect x="321" y="206" width="35" height="3" rx="2" fill="#243360"/></g>
+</svg>
+<h3>QRfiler <svg aria-hidden="true"><use href="#out"/></svg></h3><p class="text">컴퓨터에 파일을 끌어다 놓고 휴대폰으로 QR 코드를 스캔합니다. 두 기기가 같은 Wi-Fi에 연결돼 있으면 클라우드를 거치지 않고 파일을 받습니다.</p><span class="label">Kotlin / Compose Desktop</span></a>
+<a class="project" href="https://github.com/gracelove91/ytmigrator">
+<svg viewBox="0 0 520 260" aria-hidden="true"><defs><linearGradient id="night" x2="1" y2=".75"><stop stop-color="#222e50"/><stop offset="1" stop-color="#0a1126"/></linearGradient><linearGradient id="red" x2="1" y2="1"><stop stop-color="#ff998c"/><stop offset="1" stop-color="#ff3848"/></linearGradient></defs>
+<path fill="url(#night)" d="M0 0h520v260H0z"/><g stroke="#52608b" fill="none" opacity=".6"><path d="M0 56H520M0 127H520M0 198H520" stroke-dasharray="2 6"/><circle cx="130" cy="129" r="91"/><circle cx="390" cy="129" r="91"/></g>
+<g transform="rotate(-9 135 130)"><rect x="61" y="66" width="127" height="90" rx="16" fill="#586587"/><rect x="66" y="79" width="127" height="90" rx="16" fill="#bfc9e9"/><rect x="71" y="92" width="127" height="90" rx="16" fill="url(#red)"/><path d="M122 117v41l35-21Z" fill="white"/></g>
+<g stroke="#87a7ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M226 130h66m-14-14 14 14-14 14"/><path opacity=".4" d="M239 117h16m-14 26h13"/></g>
+<g transform="rotate(8 388 130)"><rect x="326" y="59" width="128" height="142" rx="19" fill="#5c77cb"/><rect x="322" y="54" width="128" height="142" rx="19" fill="#f2f6ff"/>
+<g id="track"><rect x="339" y="76" width="31" height="23" rx="5" fill="#fa545e"/><path d="M351 82v11l9-5Z" fill="white"/><path stroke="#425682" stroke-width="5" stroke-linecap="round" d="M383 84h47"/><path stroke="#9aadd7" stroke-width="4" stroke-linecap="round" d="M383 93h30"/></g><use href="#track" y="37"/><use href="#track" y="74"/></g></svg>
+<h3>ytmigrator <svg aria-hidden="true"><use href="#out"/></svg></h3><p class="text">YouTube 계정을 바꿔도 구독 채널과 재생목록은 그대로 가져갑니다. 하루 API 한도에 걸리면 진행 상황을 저장해 다음 날 이어서 옮길 수 있습니다.</p><span class="label">Go / Wails / TypeScript</span></a>
+</div>
+</section>
+<section class="wrap block" id="writing" aria-labelledby="writing-title">
+<div class="head"><h2 id="writing-title">공부기록</h2><a class="inline" href="https://gracelove91.tistory.com/">블로그 전체 보기 <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+<div class="posts">
+<a href="https://gracelove91.tistory.com/115"><span class="label">Kotlin</span><strong>연속으로 호출하는 함수를 위에서 아래로 읽으려면</strong><time class="date" datetime="2024-12-31">2024.12.31</time><svg aria-hidden="true"><use href="#out"/></svg></a>
+<a href="https://gracelove91.tistory.com/112"><span class="label">Database</span><strong>송금으로 이해하는 트랜잭션의 원자성</strong><time class="date" datetime="2024-02-28">2024.02.28</time><svg aria-hidden="true"><use href="#out"/></svg></a>
+<a href="https://gracelove91.tistory.com/100"><span class="label">JPA</span><strong>트랜잭션이 끝나도 영속성 컨텍스트가 살아 있는 이유</strong><time class="date" datetime="2020-07-01">2020.07.01</time><svg aria-hidden="true"><use href="#out"/></svg></a>
+</div></section>
+<section class="cv" id="resume" aria-labelledby="cv-title"><div class="wrap">
+<div class="head"><div><p class="index">RÉSUMÉ</p><h2 id="cv-title">홍은모 · 이력서</h2></div><div class="cv-actions"><a id="pdf" class="inline pdf" href="Morris-Hong-Resume.pdf" download hidden>이력서 PDF 받기 <svg aria-hidden="true"><use href="#down"/></svg></a><a class="inline" href="#contact">연락처 보기 <svg aria-hidden="true"><use href="#down"/></svg></a></div></div>
+<div class="cvrow"><h3>경력</h3><div><div class="jobtitle"><h4>QueryPie</h4><span>Backend Engineer · 현재 재직 중</span></div><p>데이터베이스와 서버, Kubernetes의 접근 제어를 개발합니다. 관리자가 권한을 설정하고 사용자가 접근을 신청하는 과정부터 실제 사용 내역을 확인하는 단계까지 맡아 왔습니다.</p></div></div>
+<div class="cvrow"><h3>주요 기여</h3><dl>
+<div><dt><span>2026</span>쿼리 실행 전 권한 검사</dt><dd>모든 정책과 역할 할당을 훑던 방식을 바꿨습니다. 정책은 연결별로, 역할은 클러스터별로 묶어 요청에 해당하는 항목만 확인합니다.</dd></div>
+<div><dt><span>2026</span>외부 API와 운영 자동화</dt><dd>사용자와 그룹, DB 접근 권한을 관리하는 External API v3를 개발했습니다. 운영자가 직접 따라 할 수 있도록 연결 설정부터 권한 교체와 회수까지 OpenAPI 예제와 검증 스크립트를 작성했습니다.</dd></div>
+<div><dt><span>2026</span>AI 에이전트의 감사 로그 조회</dt><dd>에이전트가 DB 쿼리, 서버 접속, Kubernetes 요청 기록을 찾을 수 있는 MCP 도구를 구현했습니다. DB 감사 로그에는 요청자의 조회 권한을 적용하고 결과 시각을 시스템 시간대에 맞췄습니다.</dd></div>
+<div><dt><span>2026</span>접속 자격 증명 관리</dt><dd>점프 호스트에 접속할 때 Vault가 서명한 SSH 인증서를 쓰도록 지원했습니다. GKE 클러스터 접속에 필요한 서비스 계정 키도 Vault에서 동적으로 발급받게 했습니다.</dd></div>
+<div><dt><span>2022–24</span>접근 신청과 승인</dt><dd>기존 워크플로 API와 호환되도록 신청 처리 로직을 정리했습니다. 신청과 승인 사이에 서버나 계정이 바뀔 수 있어 두 단계 모두에서 대상을 확인하도록 했습니다.</dd></div>
+</dl></div>
+<div class="cvrow"><h3>기술</h3><dl class="tools"><dt>Backend</dt><dd>Kotlin, Java, Spring Boot, JPA, QueryDSL, gRPC, OpenAPI</dd><dt>Data &amp; Infra</dt><dd>MySQL, PostgreSQL, MongoDB, Docker, Kubernetes, HashiCorp Vault</dd><dt>Desktop</dt><dd>Go, Wails, Compose Desktop, TypeScript</dd></dl></div>
+</div></section>
+<section class="wrap contact" id="contact" aria-labelledby="contact-title"><h2 id="contact-title" class="index">연락처</h2><a id="email">govlmo91@gmail.com</a></section>
+</main>
+<footer class="wrap foot"><span>© 2026 Morris Hong</span><div><a href="https://github.com/gracelove91/">GitHub</a><a href="https://gracelove91.tistory.com/">Blog</a><a href="#top">맨 위로 ↑</a></div></footer>
+<script>
+if (window.self === window.top) {
+  document.getElementById('pdf').hidden = false;
+  const email = document.getElementById('email');
+  email.href = 'mailto:' + email.textContent;
+}
+</script>
+</body>
+</html>
